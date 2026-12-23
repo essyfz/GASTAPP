@@ -26,13 +26,18 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar GitHub Pages
+      - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Preparar aplicación
+      - name: Copiar aplicación web
+        run: |
+          mkdir -p _site
+          cp -R www/. _site/
+
+      - name: Subir archivos
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./www
+          path: ./_site
 
       - name: Publicar aplicación
         id: deployment
